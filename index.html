@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🎉 Emilio Jacinto Teachers' Month 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<!-- ADD html2canvas CDN for PNG export -->
+<style>
+:root{
+  --brand:#ff6b6b;
+  --ink:#1e293b;
+  --paper:#fffdf8;
+  --accent:#0ea5e9;
+  --muted:#64748b;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body {
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: linear-gradient(135deg, #fff1eb, #ace0f9);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 16px;
+  color:var(--ink);
+}
+.app{width:100%;max-width:1000px}
+header{text-align:center;margin-bottom:24px}
+header h1{font-size: clamp(1.8rem, 3vw, 2.4rem);color: var(--brand);margin: 0 0 8px;text-shadow: 1px 1px 3px rgba(0,0,0,0.08);}
+header p{margin:0;color:var(--muted)}
+.card{background:rgba(255,255,255,0.9);border-radius:20px;box-shadow:0 10px 30px rgba(2,8,23,.12);padding:18px}
+.stack{display:grid;gap:14px}
+.form{margin-bottom:24px}
+.row{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:720px){.row{grid-template-columns:repeat(2,1fr)}}
+label{font-size:.9rem;color:var(--muted)}
+input, textarea, select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #e2e8f0;background:#fff;font-size:1rem}
+textarea{resize:vertical;min-height:120px}
+.hint{font-size:.85rem;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.btn{padding:12px 18px;border:none;border-radius:999px;background:var(--brand);color:#fff;cursor:pointer;font-weight:600;transition:background 0.18s;}
+.btn.secondary{background:#0ea5e9}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #e2e8f0}
+.btn:active{transform:translateY(1px)}
+.btn:hover{opacity:0.9;}
+.paper{
+  background: var(--paper);
+  color: #0f172a;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(2,8,23,.12), 0 0 0 3px #ace0f9;
+  width:min(100%, 760px);
+  margin-inline:auto;
+  overflow:hidden;
+  border:1px solid #f1f5f9;
+  margin-bottom: 22px;
+  position:relative;
+  transition:box-shadow 0.2s;
+}
+.paper:before {
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:7px;
+  background:linear-gradient(90deg,var(--brand),var(--accent),var(--brand));
+  opacity:.13;
+  z-index:1;
+}
+.paper-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px 10px 22px;background:#ffffffd0;border-bottom:1px dashed #e2e8f0}
+.brandline{font-weight:700;color:var(--brand);letter-spacing:0.03em}
+.badge{font-size:.8rem;color:#0369a1}
+.paper-body{padding:22px 22px 12px 22px; font-family:'Source Serif 4', Georgia, serif; line-height:1.65}
+.paper-body .meta{display:grid;gap:6px;font-size:.98rem;margin-bottom:14px}
+.meta span{display:flex;gap:8px}
+.meta b{min-width:80px;font-weight:600}
+.subject{margin:12px 0 14px;font-weight:700}
+.message{white-space:pre-wrap}
+.paper-footer{padding:18px 22px 18px 22px;border-top:1px dashed #e2e8f0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#f6faffb4;}
+.share{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.share input{width:320px;max-width:100%;font-size:.95rem}
+.qrcode{width:140px;height:140px}
+#cardsContainer{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:900px){#cardsContainer{grid-template-columns:1fr 1fr}}
+footer{margin-top:24px;text-align:center;font-size:.95em;color:#555;font-style:italic}
+.hidden{display:none !important}
+.login-panel{max-width:400px;margin:auto;margin-top:50px;padding:24px;border-radius:16px;background:#fff;box-shadow:0 10px 20px rgba(0,0,0,0.15)}
+.announcement-popup {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.25);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999;
+}
+.announcement-content {
+  background: #fff;
+  padding: 32px 24px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  max-width: 400px;
+  text-align: center;
+}
+.announcement-content h2 { color: var(--brand); margin-bottom: 12px; }
+.announcement-content p { color: var(--ink); margin-bottom: 18px; }
+.announcement-content button { margin-top: 8px; }
+.teacher-search-wrap { margin-bottom: 8px; }
+#teacherSearch { width: 100%; border-radius: 8px; padding: 10px 12px; border: 1px solid #e2e8f0; margin-bottom: 4px;}
+/* PDF-only styles */
+@media print {
+  body, html {
+    background: var(--paper) !important;
+    color: #0f172a !important;
+  }
+  .btn, .actions, .card.form, .hidden, #mainApp > header, .paper-footer {
+    display: none !important;
+  }
+  .paper {
+    box-shadow: none !important;
+    border: 1px solid #e2e8f0 !important;
+    margin: 0 auto !important;
+  }
+  .paper-header, .paper-body, .paper-footer {
+    background: none !important;
+    color: #0f172a !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app" id="mainApp">
+  <header>
+    <h1>🎉 Emilio Jacinto Teachers' Month Celebration 🎉</h1>
+    <p>Create formal, print-ready letters that still share beautifully online.</p>
+  </header>
+
+  <!-- announcement popup -->
+  <div id="announcementPopup" class="announcement-popup hidden">
+    <div class="announcement-content">
+      <h2>Announcement</h2>
+      <p id="announcementText"></p>
+      <button class="btn secondary" onclick="closeAnnouncement()">OK</button>
+    </div>
+  </div>
+
+  <!-- admin login panel -->
+  <div class="login-panel hidden" id="adminLogin">
+    <h2>Admin Login</h2>
+    <label>Username</label>
+    <input type="text" id="adminUser" placeholder="admin" />
+    <label>Access Code</label>
+    <input type="text" id="adminPass" placeholder="enter access code" />
+    <div class="actions">
+      <button class="btn" id="loginBtn">Login</button>
+    </div>
+    <p style="margin-top:10px;color:var(--muted);font-size:.85rem;">Use username: <b>username</b> & password: <b>password</b></p>
+  </div>
+
+  <!-- admin panel -->
+  <section class="card form hidden" id="adminPanel">
+    <div class="stack">
+      <h2>Teacher Management</h2>
+      <label>Teacher Name</label>
+      <input type="text" id="newTeacher" placeholder="Enter teacher name" />
+      <div class="actions">
+        <button class="btn" id="addTeacherBtn">Add Teacher</button>
+      </div>
+      <p class="hint">Added teachers appear in the selection for students and generate unique links automatically.</p>
+      <h3>Current Teachers:</h3>
+      <ul id="teacherList"></ul>
+      <h3>Teacher Links / QR Codes:</h3>
+      <div id="teacherLinks"></div>
+      <hr>
+      <h2>Admin Announcement</h2>
+      <textarea id="adminAnnounceInput" placeholder="Type announcement here..." style="min-height:60px"></textarea>
+      <div class="actions">
+        <button class="btn secondary" id="announceBtn">Announce</button>
+      </div>
+      <p class="hint">Announcement will pop up once for all users.</p>
+    </div>
+  </section>
+
+  <!-- student form -->
+  <section id="formSection" class="card form hidden">
+    <div class="stack">
+      <div class="row">
+        <div>
+          <label for="fromName">From</label>
+          <input id="fromName" placeholder="Your full name" />
+        </div>
+        <div>
+          <label for="fromSection">Section / Grade (optional)</label>
+          <input id="fromSection" placeholder="e.g., 11 - ICT" />
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="teacherNames">To (Teacher names)</label>
+          <div class="teacher-search-wrap">
+            <input id="teacherSearch" type="text" placeholder="Search teacher name..." autocomplete="off"/>
+          </div>
+          <select id="teacherNames"></select>
+          <div class="hint">Select a teacher from the list or search by typing.</div>
+        </div>
+        <div>
+          <label for="subject">Subject</label>
+          <input id="subject" placeholder="Happy Teachers' Month!"/>
+        </div>
+      </div>
+      <div>
+        <label for="message">Message</label>
+        <textarea id="message" rows="6" placeholder="Write your heartfelt dedication here."></textarea>
+      </div>
+      <div class="actions">
+        <button class="btn" id="createBtn">Send Message 🌟</button>
+        <button class="btn ghost" id="sampleBtn" type="button">Fill Sample</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- output -->
+  <section id="greetingSection" class="hidden">
+    <h2 style="margin:6px 0 12px;color:var(--muted);font-weight:600">Your Shareable Letter</h2>
+    <div id="cardsContainer"></div>
+    <div class="actions" style="margin-top:16px">
+      <button class="btn ghost" onclick="location.reload()">🔄 Create Another</button>
+    </div>
+  </section>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+import { getDatabase, ref, push, onValue, set } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-database.js";
+
+// initialize firebase
+const firebaseConfig = {
+  apiKey: "AIzaSyAoInSv9aifZlA5_sNE8kHJ79YBMlHXWGc",
+  authDomain: "ejnhsproject.firebaseapp.com",
+  databaseURL: "https://ejnhsproject-default-rtdb.firebaseio.com/",
+  projectId: "ejnhsproject",
+  storageBucket: "ejnhsproject.firebasestorage.app",
+  messagingSenderId: "1073228755010",
+  appId: "1:1073228755010:web:a052e13799291d9b247ddb"
+};
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const createBtn = document.getElementById("createBtn");
+const sampleBtn = document.getElementById("sampleBtn");
+const teacherNames = document.getElementById("teacherNames");
+const teacherSearch = document.getElementById("teacherSearch");
+const subjectInput = document.getElementById("subject");
+const messageInput = document.getElementById("message");
+const fromName = document.getElementById("fromName");
+const fromSection = document.getElementById("fromSection");
+const greetingSection = document.getElementById("greetingSection");
+const cardsContainer = document.getElementById("cardsContainer");
+
+const adminLogin = document.getElementById("adminLogin");
+const adminPanel = document.getElementById("adminPanel");
+const loginBtn = document.getElementById("loginBtn");
+const adminUser = document.getElementById("adminUser");
+const adminPass = document.getElementById("adminPass");
+const newTeacherInput = document.getElementById("newTeacher");
+const addTeacherBtn = document.getElementById("addTeacherBtn");
+const teacherList = document.getElementById("teacherList");
+const teacherLinks = document.getElementById("teacherLinks");
+const announceBtn = document.getElementById("announceBtn");
+const adminAnnounceInput = document.getElementById("adminAnnounceInput");
+const announcementPopup = document.getElementById("announcementPopup");
+const announcementText = document.getElementById("announcementText");
+
+let teachers = {};
+let teachersArr = []; // array of {key, name} for search
+
+// prevent right-click & inspect
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+  if(e.key==='F12' || (e.ctrlKey && e.shiftKey && e.key==='I')){
+    window.location.href='https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+  }
+});
+
+// helper: generate unique teacher link using query param
+function generateTeacherLink(name){
+  const encoded = btoa(btoa(name));
+  return `${window.location.origin}${window.location.pathname}?teacher=${encoded}`;
+}
+
+// --- TEACHER SEARCH FILTER LOGIC ---
+teacherSearch.addEventListener('input', function(){
+  filterTeachersList(this.value.trim().toLowerCase());
+});
+
+function filterTeachersList(query) {
+  teacherNames.innerHTML = "";
+  let filtered = !query
+    ? teachersArr
+    : teachersArr.filter(t => t.name.toLowerCase().includes(query));
+  if(filtered.length === 0) {
+    let opt = document.createElement('option');
+    opt.textContent = "(No teachers found)";
+    opt.disabled = true;
+    teacherNames.appendChild(opt);
+  } else {
+    for(const {key, name} of filtered) {
+      let opt = document.createElement('option');
+      opt.value = key;
+      opt.textContent = name;
+      teacherNames.appendChild(opt);
+    }
+    teacherNames.selectedIndex = 0;
+  }
+}
+
+// load teachers from firebase
+function loadTeachersFromFirebase(){
+  const teachersRef = ref(db,'teachers');
+  onValue(teachersRef,(snapshot)=>{
+    teachers = {};
+    teachersArr = [];
+    teacherList.innerHTML='';
+    teacherLinks.innerHTML='';
+
+    snapshot.forEach(child=>{
+      const key = child.key;
+      const name = child.val().name;
+      teachers[key] = name;
+      teachersArr.push({key, name});
+
+      // admin list item
+      const li = document.createElement('li');
+      li.textContent = name;
+      teacherList.appendChild(li);
+
+      // teacher link + qr + download button
+      const link = generateTeacherLink(name);
+      const div = document.createElement('div');
+      div.innerHTML = `
+        ${name}:
+        <input readonly value="${link}" style="width:300px;">
+        <div id="qr-${key}"></div>
+        <button class="btn ghost" id="downloadQrBtn-${key}">download qr</button>
+      `;
+      teacherLinks.appendChild(div);
+
+      // generate qr code
+      const qr = new QRCode(div.querySelector(`#qr-${key}`), {text: link, width: 200, height: 200});
+
+      // download qr logic
+      div.querySelector(`#downloadQrBtn-${key}`).onclick = () => {
+        const canvas = div.querySelector(`#qr-${key} canvas`);
+        if (!canvas) return alert("qr not ready yet!");
+        const url = canvas.toDataURL("image/png");
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${name.replace(/\s+/g,'_')}_QR.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      };
+    });
+    localStorage.setItem('teachers', JSON.stringify(teachers));
+    localStorage.setItem('teachersArr', JSON.stringify(teachersArr));
+    // populate dropdown with all teachers (filtered if search input)
+    filterTeachersList(teacherSearch.value.trim().toLowerCase());
+  }, (error) => {
+    console.error('Error loading teachers from Firebase:', error);
+    // load from localStorage
+    teachers = JSON.parse(localStorage.getItem('teachers') || '{}');
+    teachersArr = JSON.parse(localStorage.getItem('teachersArr') || '[]');
+    // populate UI
+    teacherList.innerHTML='';
+    teacherLinks.innerHTML='';
+    for(const [key, name] of Object.entries(teachers)) {
+      // admin list item
+      const li = document.createElement('li');
+      li.textContent = name;
+      teacherList.appendChild(li);
+
+      // teacher link + qr + download button
+      const link = generateTeacherLink(name);
+      const div = document.createElement('div');
+      div.innerHTML = `
+        ${name}:
+        <input readonly value="${link}" style="width:300px;">
+        <div id="qr-${key}"></div>
+        <button class="btn ghost" id="downloadQrBtn-${key}">download qr</button>
+      `;
+      teacherLinks.appendChild(div);
+
+      // generate qr code
+      const qr = new QRCode(div.querySelector(`#qr-${key}`), {text: link, width: 200, height: 200});
+
+      // download qr logic
+      div.querySelector(`#downloadQrBtn-${key}`).onclick = () => {
+        const canvas = div.querySelector(`#qr-${key} canvas`);
+        if (!canvas) return alert("qr not ready yet!");
+        const url = canvas.toDataURL("image/png");
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${name.replace(/\s+/g,'_')}_QR.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      };
+    }
+    // populate dropdown
+    filterTeachersList(teacherSearch.value.trim().toLowerCase());
+  });
+}
+
+// generate letter html (with only PNG download button)
+function buildLetterHTML({to, subject, message, from, section, date}){
+  const sectionLine = section ? ` | ${section}` : '';
+  // Use .textContent for all text content to avoid HTML injection
+  const tempDiv = document.createElement('div');
+  tempDiv.innerHTML = `<div class="paper">
+    <div class="paper-header">
+      <div>
+        <div class="brandline">Emilio Jacinto Teachers' Month</div>
+        <div class="badge">Formal Dedication Letter</div>
+      </div>
+      <div class="badge">${date}</div>
+    </div>
+    <div class="paper-body">
+      <div class="meta">
+        <span><b>To:</b> <span class="to-span"></span></span>
+        <span><b>From:</b> <span class="from-span"></span></span>
+        <span><b>Subject:</b> <span class="subject-span"></span></span>
+      </div>
+      <div class="message"></div>
+    </div>
+    <div class="paper-footer">
+      <button class="btn secondary download-png-btn">download as PNG</button>
+    </div>
+  </div>`;
+  tempDiv.querySelector('.to-span').textContent = to;
+  tempDiv.querySelector('.from-span').textContent = from + sectionLine;
+  tempDiv.querySelector('.subject-span').textContent = subject;
+  // preserve line breaks
+  tempDiv.querySelector('.message').innerHTML = message.replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g, "<br>");
+  return tempDiv.innerHTML;
+}
+
+// --- PNG DOWNLOAD LOGIC ONLY ---
+function attachPNGDownloadListeners() {
+  setTimeout(() => {
+    document.querySelectorAll('.download-png-btn').forEach(btn => {
+      btn.onclick = function() {
+        const card = btn.closest('.paper');
+        let sender = card.querySelector('.from-span')?.textContent?.split('|')[0]?.trim() || 'Sender';
+        sender = sender.replace(/\s+/g, '_').replace(/[^a-zA-Z0-9_]/g, '');
+        // Hide the footer/buttons for image
+        const footer = card.querySelector('.paper-footer');
+        if (footer) footer.style.display = 'none';
+
+        html2canvas(card, {
+          scale: 2,
+          backgroundColor: "#fffdf8",
+          useCORS: true
+        }).then(canvas => {
+          const url = canvas.toDataURL("image/png");
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${sender}.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          // Restore footer/buttons
+          if (footer) footer.style.display = '';
+        });
+      };
+    });
+  }, 200);
+}
+
+// announcement logic
+function showAnnouncementPopup(text) {
+  announcementText.textContent = text;
+  announcementPopup.classList.remove('hidden');
+}
+window.closeAnnouncement = function() {
+  announcementPopup.classList.add('hidden');
+  localStorage.setItem('announcementSeen', 'true');
+}
+
+// listen for announcement changes
+function listenAnnouncement() {
+  const announceRef = ref(db, 'announcement');
+  onValue(announceRef, snapshot => {
+    const announce = snapshot.val();
+    if (announce && !localStorage.getItem('announcementSeen')) {
+      showAnnouncementPopup(announce);
+    }
+  }, (error) => {
+    console.error('Error listening for announcements:', error);
+  });
+}
+
+// admin: set announcement
+announceBtn.onclick = () => {
+  const text = adminAnnounceInput.value.trim();
+  if (!text) return alert('type your announcement!');
+  set(ref(db, 'announcement'), text).catch(error => console.error('Error setting announcement:', error));
+  alert('announcement sent!');
+  adminAnnounceInput.value = '';
+  localStorage.removeItem('announcementSeen');
+};
+
+const REAL_PASSWORD = "SIDISVERYHANDSOMEWHILELUIGGIEISVERYCUTE";
+
+// admin login
+loginBtn.onclick = () => {
+  if (adminUser.value === 'admin' && adminPass.value === REAL_PASSWORD) {
+    adminLogin.classList.add('hidden');
+    adminPanel.classList.remove('hidden');
+    loadTeachersFromFirebase();
+  } else {
+    alert('wrong credentials!');
+  }
+};
+
+// add teacher
+addTeacherBtn.onclick = () => {
+  const t = newTeacherInput.value.trim();
+  if(!t) return;
+  const newRef = push(ref(db,'teachers'), {name:t});
+  const newKey = newRef.key;
+  // update localStorage
+  let localTeachers = JSON.parse(localStorage.getItem('teachers') || '{}');
+  let localTeachersArr = JSON.parse(localStorage.getItem('teachersArr') || '[]');
+  localTeachers[newKey] = t;
+  localTeachersArr.push({key: newKey, name: t});
+  localStorage.setItem('teachers', JSON.stringify(localTeachers));
+  localStorage.setItem('teachersArr', JSON.stringify(localTeachersArr));
+  newTeacherInput.value='';
+};
+
+// send message
+createBtn.onclick = () => {
+  const teacherKey = teacherNames.value;
+  const message = messageInput.value.trim();
+  const subject = (subjectInput.value||"Happy Teachers' Month!").trim();
+  const from = fromName.value.trim()||'Anonymous';
+  const section = fromSection.value.trim();
+  if(!teacherKey || !message){ alert('complete teacher selection and message'); return; }
+
+  const teacherName = teacherNames.options[teacherNames.selectedIndex].textContent;
+  const date = new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
+
+  // save to firebase
+  push(ref(db, 'teachers/'+teacherKey+'/messages'), {from,section,subject,message,date}).catch(error => console.error('Error sending message:', error));
+
+  // save to localstorage backup for teacher
+  let teacherBackupKey = 'letters_' + teacherName;
+  let letters = JSON.parse(localStorage.getItem(teacherBackupKey) || '[]');
+  letters.push({to:teacherName,subject,message,from,section,date});
+  localStorage.setItem(teacherBackupKey, JSON.stringify(letters));
+
+  cardsContainer.innerHTML = '';
+  greetingSection.classList.remove('hidden');
+  document.getElementById('formSection').classList.add('hidden');
+  cardsContainer.innerHTML = buildLetterHTML({to:teacherName,subject,message,from,section,date});
+  attachPNGDownloadListeners();
+};
+
+sampleBtn.onclick = () => {
+  fromName.value='Sid Anajao';
+  fromSection.value='11 - CCS';
+  if(teacherNames.options.length>0) teacherNames.selectedIndex=0;
+  subjectInput.value="With gratitude on Teachers' Month";
+  messageInput.value=`Thank you for pushing us to grow, for the patience you give us when we struggle.`;
+};
+
+// handle page type via query param
+const params = new URLSearchParams(window.location.search);
+const adminParam = params.get('admin');
+const teacherParam = params.get('teacher');
+
+if(adminParam === 'true'){
+  adminLogin.classList.remove('hidden');
+} else if(teacherParam){
+  const decoded = atob(atob(teacherParam));
+  document.getElementById('formSection').classList.add('hidden');
+  greetingSection.classList.remove('hidden');
+  cardsContainer.innerHTML = `<h2 style="grid-column:1/-1;margin-bottom:12px;">Messages for ${decoded}</h2>`;
+
+  const teacherRef = ref(db,'teachers');
+  onValue(teacherRef, snapshot=>{
+    let messagesArr = [];
+    // Clear container except for header
+    cardsContainer.innerHTML = `<h2 style="grid-column:1/-1;margin-bottom:12px;">Messages for ${decoded}</h2>`;
+    snapshot.forEach(child=>{
+      if(child.val().name === decoded && child.val().messages){
+        Object.values(child.val().messages).forEach((msg, idx)=>{
+          messagesArr.push(msg);
+          cardsContainer.innerHTML += buildLetterHTML({
+            to: decoded,
+            subject: msg.subject,
+            message: msg.message,
+            from: msg.from,
+            section: msg.section,
+            date: msg.date
+          });
+        });
+      }
+    });
+    // backup all letters to localstorage for this teacher
+    if(messagesArr.length) {
+      localStorage.setItem('letters_' + decoded, JSON.stringify(messagesArr));
+    }
+    // also show localstorage backup if firebase is empty
+    if(messagesArr.length === 0) {
+      let backup = JSON.parse(localStorage.getItem('letters_' + decoded) || '[]');
+      backup.forEach(msg => {
+        cardsContainer.innerHTML += buildLetterHTML({
+          to: decoded,
+          subject: msg.subject,
+          message: msg.message,
+          from: msg.from,
+          section: msg.section,
+          date: msg.date
+        });
+      });
+    }
+    attachPNGDownloadListeners();
+  }, (error) => {
+    console.error('Error loading teacher messages:', error);
+    // load from localStorage
+    let backup = JSON.parse(localStorage.getItem('letters_' + decoded) || '[]');
+    // Clear container except for header
+    cardsContainer.innerHTML = `<h2 style="grid-column:1/-1;margin-bottom:12px;">Messages for ${decoded}</h2>`;
+    backup.forEach(msg => {
+      cardsContainer.innerHTML += buildLetterHTML({
+        to: decoded,
+        subject: msg.subject,
+        message: msg.message,
+        from: msg.from,
+        section: msg.section,
+        date: msg.date
+      });
+    });
+    attachPNGDownloadListeners();
+  });
+} else {
+  document.getElementById('formSection').classList.remove('hidden');
+}
+
+loadTeachersFromFirebase();
+listenAnnouncement();
+attachPNGDownloadListeners();
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<footer>
+Created by Sid Anajao & Luiggie Placiente
+</footer>
+</body>
+</html>
+
